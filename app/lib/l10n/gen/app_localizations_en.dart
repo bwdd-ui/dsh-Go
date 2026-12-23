@@ -30390,6 +30390,59 @@ class L10nEn extends L10n {
   String get skydiveClearActions => 'Clear';
 
   @override
+  String get skydiveChannelChatGpt => 'ChatGPT';
+
+  @override
+  String get skydiveChannelDeepSeek => 'DeepSeek';
+
+  @override
+  String get skydiveDeepSeekHint => 'Reads the screen and operates the phone with the model configured in this app. No ChatGPT sign-in.';
+
+  @override
+  String get skydiveDeepSeekTaskHint => 'What should DeepSeek do on your phone?';
+
+  @override
+  String get skydiveDeepSeekFollowUp => 'Follow up…';
+
+  @override
+  String get skydiveDeepSeekRunning => 'Operating the phone…';
+
+  @override
+  String get skydiveDeepSeekVoice => 'Voice call';
+
+  @override
+  String skydiveDeepSeekModel(String model) {
+    return 'Model: $model';
+  }
+
+  @override
+  String get skydiveDeepSeekModelHint => 'The model comes from Settings › Models';
+
+  @override
+  String get skydiveDeepSeekNoModel => 'No model yet. Add one in Settings › Models.';
+
+  @override
+  String get skydiveDeepSeekLocalHost => 'DeepSeek mode works on the host of this phone. Switch back to it first.';
+
+  @override
+  String get skydiveDeepSeekSendFailed => 'Could not send. Check the model and connection.';
+
+  @override
+  String get skydiveDeepSeekSyncFailed => 'The chat is not ready yet. Try again.';
+
+  @override
+  String get skydiveDeepSeekStopFailed => 'Could not stop. Try again.';
+
+  @override
+  String get skydiveDeepSeekCreateFailed => 'Could not create a chat. Check the local engine.';
+
+  @override
+  String get skydiveDeepSeekNewChat => 'New chat';
+
+  @override
+  String get skydiveDeepSeekEmpty => 'No conversation yet. Type a task to start.';
+
+  @override
   String get slimTitle => 'Simple mode';
 
   @override

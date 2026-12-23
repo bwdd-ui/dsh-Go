@@ -111,5 +111,29 @@
   "skydiveFrames": "Кадров: {count}",
   "skydiveForeground": "На переднем плане · {name}",
   "skydiveActions": "Последние действия",
-  "skydiveClearActions": "Очистить"
+  "skydiveClearActions": "Очистить",
+  "skydiveChannelChatGpt": "ChatGPT",
+  "skydiveChannelDeepSeek": "DeepSeek",
+  "skydiveDeepSeekHint": "Читает экран и управляет телефоном моделью, настроенной в приложении. Вход в ChatGPT не нужен.",
+  "skydiveDeepSeekTaskHint": "Что сделать DeepSeek на телефоне?",
+  "skydiveDeepSeekFollowUp": "Продолжить…",
+  "skydiveDeepSeekRunning": "Управляет телефоном…",
+  "skydiveDeepSeekVoice": "Голосовой вызов",
+  "skydiveDeepSeekModel": "Модель: {model}",
+  "skydiveDeepSeekModelHint": "Модель задаётся в Настройки › Модели",
+  "skydiveDeepSeekNoModel": "Модели ещё нет. Добавьте её в Настройки › Модели.",
+  "skydiveDeepSeekLocalHost": "Режим DeepSeek работает на хосте этого телефона. Сначала переключитесь на него.",
+  "skydiveDeepSeekSendFailed": "Не удалось отправить. Проверьте модель и подключение.",
+  "skydiveDeepSeekSyncFailed": "Чат ещё не готов. Попробуйте позже.",
+  "skydiveDeepSeekStopFailed": "Не удалось остановить. Попробуйте ещё раз.",
+  "skydiveDeepSeekCreateFailed": "Не удалось создать чат. Проверьте локальный движок.",
+  "skydiveDeepSeekNewChat": "Новый чат",
+  "skydiveDeepSeekEmpty": "Чата ещё нет. Введите задачу, чтобы начать.",
+  "@skydiveDeepSeekModel": {
+    "placeholders": {
+      "model": {
+        "type": "String"
+      }
+    }
+  }
 }

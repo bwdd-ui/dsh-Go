@@ -28963,6 +28963,59 @@ class L10nZh extends L10n {
   String get skydiveClearActions => '清空';
 
   @override
+  String get skydiveChannelChatGpt => 'ChatGPT';
+
+  @override
+  String get skydiveChannelDeepSeek => 'DeepSeek';
+
+  @override
+  String get skydiveDeepSeekHint => '用本机已配置的模型看屏操作手机，不用登录 ChatGPT';
+
+  @override
+  String get skydiveDeepSeekTaskHint => '想让 DeepSeek 帮你做什么？';
+
+  @override
+  String get skydiveDeepSeekFollowUp => '继续说…';
+
+  @override
+  String get skydiveDeepSeekRunning => '正在操作手机…';
+
+  @override
+  String get skydiveDeepSeekVoice => '语音通话';
+
+  @override
+  String skydiveDeepSeekModel(String model) {
+    return '模型：$model';
+  }
+
+  @override
+  String get skydiveDeepSeekModelHint => '模型来自 设置 › 模型';
+
+  @override
+  String get skydiveDeepSeekNoModel => '还没配置模型，请先到 设置 › 模型 填写';
+
+  @override
+  String get skydiveDeepSeekLocalHost => 'DeepSeek 模式只在本机主机可用，请先切回本机';
+
+  @override
+  String get skydiveDeepSeekSendFailed => '没有发出去，请检查模型和连接';
+
+  @override
+  String get skydiveDeepSeekSyncFailed => '对话还没准备好，请稍后再试';
+
+  @override
+  String get skydiveDeepSeekStopFailed => '没能停下来，请重试';
+
+  @override
+  String get skydiveDeepSeekCreateFailed => '没能新建对话，请检查本机引擎';
+
+  @override
+  String get skydiveDeepSeekNewChat => '新对话';
+
+  @override
+  String get skydiveDeepSeekEmpty => '还没有对话，写一个任务开始';
+
+  @override
   String get slimTitle => '精简模式';
 
   @override

@@ -111,5 +111,29 @@
   "skydiveFrames": "{count}프레임",
   "skydiveForeground": "앞에 있는 앱 · {name}",
   "skydiveActions": "최근 작업",
-  "skydiveClearActions": "비우기"
+  "skydiveClearActions": "비우기",
+  "skydiveChannelChatGpt": "ChatGPT",
+  "skydiveChannelDeepSeek": "DeepSeek",
+  "skydiveDeepSeekHint": "이 앱에 설정한 모델로 화면을 읽고 휴대폰을 조작해요. ChatGPT 로그인은 필요 없어요.",
+  "skydiveDeepSeekTaskHint": "DeepSeek이 휴대폰에서 무엇을 하면 될까요?",
+  "skydiveDeepSeekFollowUp": "이어서 말하기…",
+  "skydiveDeepSeekRunning": "휴대폰 조작 중…",
+  "skydiveDeepSeekVoice": "음성 통화",
+  "skydiveDeepSeekModel": "모델: {model}",
+  "skydiveDeepSeekModelHint": "모델은  설정 › 모델  에서 정해요",
+  "skydiveDeepSeekNoModel": "아직 모델이 없어요.  설정 › 모델  에서 추가하세요.",
+  "skydiveDeepSeekLocalHost": "DeepSeek 모드는 이 휴대폰 호스트에서만 쓸 수 있어요. 먼저 전환하세요.",
+  "skydiveDeepSeekSendFailed": "보내지 못했어요. 모델과 연결을 확인하세요.",
+  "skydiveDeepSeekSyncFailed": "대화가 아직 준비되지 않았어요. 잠시 후 다시 시도하세요.",
+  "skydiveDeepSeekStopFailed": "멈추지 못했어요. 다시 시도하세요.",
+  "skydiveDeepSeekCreateFailed": "새 대화를 만들지 못했어요. 로컬 엔진을 확인하세요.",
+  "skydiveDeepSeekNewChat": "새 대화",
+  "skydiveDeepSeekEmpty": "아직 대화가 없어요. 작업을 입력해 시작하세요.",
+  "@skydiveDeepSeekModel": {
+    "placeholders": {
+      "model": {
+        "type": "String"
+      }
+    }
+  }
 }

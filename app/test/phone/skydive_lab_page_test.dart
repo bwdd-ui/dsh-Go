@@ -290,6 +290,27 @@ Future<void> _openMore(WidgetTester tester) async {
 void main() {
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
+  testWidgets('DeepSeek mode needs no ChatGPT sign-in and shows the configured-model card', (tester) async {
+    final channel = _LabFakeChannel(const Stream<SkydiveEvent>.empty());
+    await _pumpLab(
+      tester,
+      channel: channel,
+      voice: _LabFakeVoiceBridge(VoicePermission.granted),
+      creds: null,
+    );
+
+    expect(find.byKey(const ValueKey('skydive-sign-in-button')), findsOneWidget);
+    await tester.tap(find.text('DeepSeek'));
+    await settlePhone(tester);
+
+    expect(find.byKey(const ValueKey('skydive-deepseek-task')), findsOneWidget);
+    expect(find.byKey(const ValueKey('skydive-sign-in-button')), findsNothing);
+    expect(find.byKey(const ValueKey('skydive-deepseek-main-key')), findsOneWidget);
+    expect(channel.starts, isEmpty);
+    final prefs = await SharedPreferences.getInstance();
+    expect(prefs.getString('skydive_channel_v1'), 'deepseek');
+  });
+
   testWidgets('what is picked on the page is what the session starts with', (tester) async {
     final events = StreamController<SkydiveEvent>.broadcast();
     addTearDown(events.close);

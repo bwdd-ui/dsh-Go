@@ -634,6 +634,51 @@ void main() {
       expect(skydiveCalls, isEmpty);
     });
 
+    test('DeepSeek channel never hands a phone task to the ChatGPT Skydive service', () async {
+      const skydiveMethods = MethodChannel('test/skydive/deepseek');
+      final skydiveCalls = <MethodCall>[];
+      messenger.setMockMethodCallHandler(skydiveMethods, (call) async {
+        skydiveCalls.add(call);
+        return null;
+      });
+      addTearDown(() => messenger.setMockMethodCallHandler(skydiveMethods, null));
+
+      final store = _MemoryCredStore(
+        const SkydiveCredentials(
+          accessToken: 'fresh_token',
+          accountId: 'acct_live',
+          planType: 'pro',
+          expiresAt: 9999999999,
+        ),
+      );
+      final container = ProviderContainer(
+        overrides: [
+          skydiveChannelProvider.overrideWithValue(SkydiveChannel(methods: skydiveMethods)),
+          skydiveAuthServiceProvider.overrideWithValue(SkydiveAuthService(store: store, nowUnixSecs: () => 1000)),
+        ],
+      );
+      addTearDown(container.dispose);
+
+      final ctrl = container.read(skydiveStateProvider.notifier);
+      await ctrl.ensureLoaded();
+      await ctrl.setUseAsExperimentalChannel(true);
+      await ctrl.setChannel(SkydiveChannel.deepseek);
+
+      final runnerProvider = Provider<Future<Map<String, Object>?> Function(PhoneOperatorCancellation)>(
+        (ref) => (cancel) => runSkydiveExperimentalOperatorTask(
+          ref,
+          goal: '查看电池',
+          hint: null,
+          background: true,
+          budget: const Duration(seconds: 30),
+          cancellation: cancel,
+        ),
+      );
+      // The standard operator loop on the configured model runs instead.
+      expect(await container.read(runnerProvider)(PhoneOperatorCancellation()), isNull);
+      expect(skydiveCalls, isEmpty);
+    });
+
     test('runSkydiveExperimentalOperatorTask falls back on 0-step setup errors and adapts captureMode to background flag', () async {
       const skydiveMethods = MethodChannel('test/skydive/fallback');
       final recordedCaptureModes = <String?>[];
@@ -758,6 +803,7 @@ void main() {
       expect(container.read(skydiveStateProvider).pointerEnabled, isTrue);
 
       await ctrl.setUseAsExperimentalChannel(true);
+      await ctrl.setChannel(SkydiveChannel.deepseek);
       await ctrl.setCaptureMode(SkydiveCaptureMode.mainPrivileged);
       await ctrl.setSpeed(SkydiveSpeed.ultrafast);
       await ctrl.setReasoning(SkydiveReasoning.high);
@@ -777,6 +823,7 @@ void main() {
       addTearDown(container2.dispose);
       final loaded = await container2.read(skydiveStateProvider.notifier).ensureLoaded();
       expect(loaded.useAsExperimentalChannel, isTrue);
+      expect(loaded.channel, SkydiveChannel.deepseek);
       expect(loaded.captureMode, SkydiveCaptureMode.mainPrivileged);
       expect(loaded.speed, SkydiveSpeed.ultrafast);
       expect(loaded.reasoning, SkydiveReasoning.high);

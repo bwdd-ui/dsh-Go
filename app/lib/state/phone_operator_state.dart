@@ -119,6 +119,10 @@ Future<Map<String, Object>?> runSkydiveExperimentalOperatorTask(
   if (!ref.mounted || cancellation.isCancelled) return null;
   final skydive = await ref.read(skydiveStateProvider.notifier).ensureLoaded();
   if (!ref.mounted || !skydive.useAsExperimentalChannel || cancellation.isCancelled) return null;
+  // DeepSeek mode means the configured model drives the phone; the OpenAI
+  // realtime service must not take the task over even when the ChatGPT
+  // preference is still on.
+  if (skydive.channel == SkydiveChannel.deepseek) return null;
 
   SkydiveCredentials? creds;
   try {

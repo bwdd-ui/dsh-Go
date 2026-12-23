@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:math' as math;
 import 'dart:ui' as ui;
 
+import 'package:dsh_client/dsh_client.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -9,8 +10,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../feel/feel.dart';
 import '../../../l10n/l10n.dart';
 import '../../../performance/refresh_rate.dart';
+import '../../../state/chat_state.dart';
 import '../../../state/phone_overlay_prefs.dart';
 import '../../../state/phone_state.dart';
+import '../../../state/skydive_deepseek_state.dart';
 import '../../../state/skydive_state.dart';
 import '../../common/app_sheet.dart';
 import '../../common/brief_notice.dart';
@@ -29,9 +32,11 @@ import '../../common/text_shimmer.dart';
 import '../../shell/page_frame.dart';
 import '../../theme/app_icons.dart';
 import '../../theme/theme.dart';
+import '../../speech/voice_call_page.dart' show openChatCall;
 import '../dnd_mode_page.dart';
 import '../phone_widgets.dart';
 
+part 'skydive_deepseek_card.dart';
 part 'skydive_feedback_card.dart';
 part 'skydive_more_sheet.dart';
 part 'skydive_screen_sketch.dart';
@@ -41,7 +46,8 @@ part 'skydive_settings_rows.dart';
 part 'skydive_sheets.dart';
 part 'skydive_transcript.dart';
 
-/// Skydive: hand ChatGPT a screen, say what to do, and watch it work.
+/// Skydive: hand ChatGPT — or this app's own configured model (DeepSeek API
+/// and custom providers) — a screen, say what to do, and watch it work.
 ///
 /// One card does the job (say it, start it, follow it, stop it); how it behaves and what it
 /// shows on screen sit below, and what is rarely touched is behind 高级选项.
@@ -189,34 +195,40 @@ class _SkydiveLabPageState extends ConsumerState<SkydiveLabPage> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final active = ref.watch(skydiveStateProvider.select((s) => s.sessionActive));
+    final channel = ref.watch(skydiveStateProvider.select((s) => s.channel));
     ref.listen(skydiveStateProvider.select((s) => s.loaded && s.credentials != null), (before, signedIn) {
       if (before == false && signedIn && ref.read(skydiveStateProvider).authNotice != null) {
         showBriefNotice(context, l10n.skydiveLoginOk);
       }
     });
 
-    final sections = [
-      _SessionCard(
-        task: _task,
-        taskFocus: _taskFocus,
-        followUp: _followUp,
-        mainKey: _mainKey,
-        stopping: _stopping,
-        onSignIn: _signIn,
-        onPasteCallback: _pasteCallback,
-        onPickMode: _pickMode,
-        onVoice: _toggleVoice,
-        onStart: _start,
-        onStop: _stop,
-      ),
-      const _PaceCard(),
-      const _FeedbackCard(),
-      _SettingsRows(
-        onAccount: _manageAccount,
-        onMore: () => unawaited(
-          showAppSheet<void>(context, isScrollControlled: true, builder: (_) => _MoreSheet(firstApp: _firstApp)),
+    final sections = <Widget>[
+      _ChannelSwitch(channel: channel),
+      if (channel == SkydiveChannel.deepseek)
+        _DeepSeekCard(task: _task, taskFocus: _taskFocus, followUp: _followUp)
+      else ...[
+        _SessionCard(
+          task: _task,
+          taskFocus: _taskFocus,
+          followUp: _followUp,
+          mainKey: _mainKey,
+          stopping: _stopping,
+          onSignIn: _signIn,
+          onPasteCallback: _pasteCallback,
+          onPickMode: _pickMode,
+          onVoice: _toggleVoice,
+          onStart: _start,
+          onStop: _stop,
         ),
-      ),
+        const _PaceCard(),
+        const _FeedbackCard(),
+        _SettingsRows(
+          onAccount: _manageAccount,
+          onMore: () => unawaited(
+            showAppSheet<void>(context, isScrollControlled: true, builder: (_) => _MoreSheet(firstApp: _firstApp)),
+          ),
+        ),
+      ],
     ];
     final pinned = active && _mainKeyGone;
     return NotificationListener<ScrollUpdateNotification>(

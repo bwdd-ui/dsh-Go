@@ -111,5 +111,29 @@
   "skydiveFrames": "Fotogramas: {count}",
   "skydiveForeground": "En primer plano · {name}",
   "skydiveActions": "Acciones recientes",
-  "skydiveClearActions": "Vaciar"
+  "skydiveClearActions": "Vaciar",
+  "skydiveChannelChatGpt": "ChatGPT",
+  "skydiveChannelDeepSeek": "DeepSeek",
+  "skydiveDeepSeekHint": "Lee la pantalla y maneja el teléfono con el modelo configurado en la app. No hace falta iniciar sesión en ChatGPT.",
+  "skydiveDeepSeekTaskHint": "¿Qué quieres que haga DeepSeek en tu teléfono?",
+  "skydiveDeepSeekFollowUp": "Seguir…",
+  "skydiveDeepSeekRunning": "Manejando el teléfono…",
+  "skydiveDeepSeekVoice": "Llamada de voz",
+  "skydiveDeepSeekModel": "Modelo: {model}",
+  "skydiveDeepSeekModelHint": "El modelo se elige en Ajustes › Modelos",
+  "skydiveDeepSeekNoModel": "Aún no hay modelo. Añade uno en Ajustes › Modelos.",
+  "skydiveDeepSeekLocalHost": "El modo DeepSeek funciona en el host de este teléfono. Vuelve a él primero.",
+  "skydiveDeepSeekSendFailed": "No se pudo enviar. Revisa el modelo y la conexión.",
+  "skydiveDeepSeekSyncFailed": "La conversación aún no está lista. Inténtalo de nuevo.",
+  "skydiveDeepSeekStopFailed": "No se pudo detener. Inténtalo de nuevo.",
+  "skydiveDeepSeekCreateFailed": "No se pudo crear una conversación. Revisa el motor local.",
+  "skydiveDeepSeekNewChat": "Nueva conversación",
+  "skydiveDeepSeekEmpty": "Aún no hay conversación. Escribe una tarea para empezar.",
+  "@skydiveDeepSeekModel": {
+    "placeholders": {
+      "model": {
+        "type": "String"
+      }
+    }
+  }
 }

@@ -111,5 +111,29 @@
   "skydiveFrames": "{count} frames",
   "skydiveForeground": "Foreground · {name}",
   "skydiveActions": "Recent actions",
-  "skydiveClearActions": "Clear"
+  "skydiveClearActions": "Clear",
+  "skydiveChannelChatGpt": "ChatGPT",
+  "skydiveChannelDeepSeek": "DeepSeek",
+  "skydiveDeepSeekHint": "Reads the screen and operates the phone with the model configured in this app. No ChatGPT sign-in.",
+  "skydiveDeepSeekTaskHint": "What should DeepSeek do on your phone?",
+  "skydiveDeepSeekFollowUp": "Follow up…",
+  "skydiveDeepSeekRunning": "Operating the phone…",
+  "skydiveDeepSeekVoice": "Voice call",
+  "skydiveDeepSeekModel": "Model: {model}",
+  "skydiveDeepSeekModelHint": "The model comes from Settings › Models",
+  "skydiveDeepSeekNoModel": "No model yet. Add one in Settings › Models.",
+  "skydiveDeepSeekLocalHost": "DeepSeek mode works on the host of this phone. Switch back to it first.",
+  "skydiveDeepSeekSendFailed": "Could not send. Check the model and connection.",
+  "skydiveDeepSeekSyncFailed": "The chat is not ready yet. Try again.",
+  "skydiveDeepSeekStopFailed": "Could not stop. Try again.",
+  "skydiveDeepSeekCreateFailed": "Could not create a chat. Check the local engine.",
+  "skydiveDeepSeekNewChat": "New chat",
+  "skydiveDeepSeekEmpty": "No conversation yet. Type a task to start.",
+  "@skydiveDeepSeekModel": {
+    "placeholders": {
+      "model": {
+        "type": "String"
+      }
+    }
+  }
 }

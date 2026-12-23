@@ -29109,6 +29109,59 @@ class L10nKo extends L10n {
   String get skydiveClearActions => '비우기';
 
   @override
+  String get skydiveChannelChatGpt => 'ChatGPT';
+
+  @override
+  String get skydiveChannelDeepSeek => 'DeepSeek';
+
+  @override
+  String get skydiveDeepSeekHint => '이 앱에 설정한 모델로 화면을 읽고 휴대폰을 조작해요. ChatGPT 로그인은 필요 없어요.';
+
+  @override
+  String get skydiveDeepSeekTaskHint => 'DeepSeek이 휴대폰에서 무엇을 하면 될까요?';
+
+  @override
+  String get skydiveDeepSeekFollowUp => '이어서 말하기…';
+
+  @override
+  String get skydiveDeepSeekRunning => '휴대폰 조작 중…';
+
+  @override
+  String get skydiveDeepSeekVoice => '음성 통화';
+
+  @override
+  String skydiveDeepSeekModel(String model) {
+    return '모델: $model';
+  }
+
+  @override
+  String get skydiveDeepSeekModelHint => '모델은  설정 › 모델  에서 정해요';
+
+  @override
+  String get skydiveDeepSeekNoModel => '아직 모델이 없어요.  설정 › 모델  에서 추가하세요.';
+
+  @override
+  String get skydiveDeepSeekLocalHost => 'DeepSeek 모드는 이 휴대폰 호스트에서만 쓸 수 있어요. 먼저 전환하세요.';
+
+  @override
+  String get skydiveDeepSeekSendFailed => '보내지 못했어요. 모델과 연결을 확인하세요.';
+
+  @override
+  String get skydiveDeepSeekSyncFailed => '대화가 아직 준비되지 않았어요. 잠시 후 다시 시도하세요.';
+
+  @override
+  String get skydiveDeepSeekStopFailed => '멈추지 못했어요. 다시 시도하세요.';
+
+  @override
+  String get skydiveDeepSeekCreateFailed => '새 대화를 만들지 못했어요. 로컬 엔진을 확인하세요.';
+
+  @override
+  String get skydiveDeepSeekNewChat => '새 대화';
+
+  @override
+  String get skydiveDeepSeekEmpty => '아직 대화가 없어요. 작업을 입력해 시작하세요.';
+
+  @override
   String get slimTitle => '간편 모드';
 
   @override

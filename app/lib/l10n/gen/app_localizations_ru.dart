@@ -31655,6 +31655,59 @@ class L10nRu extends L10n {
   String get skydiveClearActions => 'Очистить';
 
   @override
+  String get skydiveChannelChatGpt => 'ChatGPT';
+
+  @override
+  String get skydiveChannelDeepSeek => 'DeepSeek';
+
+  @override
+  String get skydiveDeepSeekHint => 'Читает экран и управляет телефоном моделью, настроенной в приложении. Вход в ChatGPT не нужен.';
+
+  @override
+  String get skydiveDeepSeekTaskHint => 'Что сделать DeepSeek на телефоне?';
+
+  @override
+  String get skydiveDeepSeekFollowUp => 'Продолжить…';
+
+  @override
+  String get skydiveDeepSeekRunning => 'Управляет телефоном…';
+
+  @override
+  String get skydiveDeepSeekVoice => 'Голосовой вызов';
+
+  @override
+  String skydiveDeepSeekModel(String model) {
+    return 'Модель: $model';
+  }
+
+  @override
+  String get skydiveDeepSeekModelHint => 'Модель задаётся в Настройки › Модели';
+
+  @override
+  String get skydiveDeepSeekNoModel => 'Модели ещё нет. Добавьте её в Настройки › Модели.';
+
+  @override
+  String get skydiveDeepSeekLocalHost => 'Режим DeepSeek работает на хосте этого телефона. Сначала переключитесь на него.';
+
+  @override
+  String get skydiveDeepSeekSendFailed => 'Не удалось отправить. Проверьте модель и подключение.';
+
+  @override
+  String get skydiveDeepSeekSyncFailed => 'Чат ещё не готов. Попробуйте позже.';
+
+  @override
+  String get skydiveDeepSeekStopFailed => 'Не удалось остановить. Попробуйте ещё раз.';
+
+  @override
+  String get skydiveDeepSeekCreateFailed => 'Не удалось создать чат. Проверьте локальный движок.';
+
+  @override
+  String get skydiveDeepSeekNewChat => 'Новый чат';
+
+  @override
+  String get skydiveDeepSeekEmpty => 'Чата ещё нет. Введите задачу, чтобы начать.';
+
+  @override
   String get slimTitle => 'Упрощённый режим';
 
   @override

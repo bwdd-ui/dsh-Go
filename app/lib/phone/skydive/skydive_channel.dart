@@ -67,6 +67,26 @@ enum SkydiveReasoning {
   };
 }
 
+/// Which backend runs a Skydive task.
+///
+/// [chatgpt] is OpenAI's realtime video/voice service, which needs a ChatGPT
+/// sign-in. [deepseek] runs the same page on the model this app already has
+/// configured (a DeepSeek API key or any custom provider) through the phone
+/// control tools, so no ChatGPT account is needed.
+enum SkydiveChannel {
+  chatgpt('chatgpt'),
+  deepseek('deepseek');
+
+  const SkydiveChannel(this.wire);
+
+  final String wire;
+
+  static SkydiveChannel parse(Object? raw) => switch (raw) {
+    'deepseek' => deepseek,
+    _ => chatgpt,
+  };
+}
+
 class SkydiveNativeStatus {
   const SkydiveNativeStatus({
     this.ready = false,

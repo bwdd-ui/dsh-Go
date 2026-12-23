@@ -52985,6 +52985,108 @@ abstract class L10n {
   /// **'清空'**
   String get skydiveClearActions;
 
+  /// No description provided for @skydiveChannelChatGpt.
+  ///
+  /// In zh, this message translates to:
+  /// **'ChatGPT'**
+  String get skydiveChannelChatGpt;
+
+  /// No description provided for @skydiveChannelDeepSeek.
+  ///
+  /// In zh, this message translates to:
+  /// **'DeepSeek'**
+  String get skydiveChannelDeepSeek;
+
+  /// No description provided for @skydiveDeepSeekHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'用本机已配置的模型看屏操作手机，不用登录 ChatGPT'**
+  String get skydiveDeepSeekHint;
+
+  /// No description provided for @skydiveDeepSeekTaskHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'想让 DeepSeek 帮你做什么？'**
+  String get skydiveDeepSeekTaskHint;
+
+  /// No description provided for @skydiveDeepSeekFollowUp.
+  ///
+  /// In zh, this message translates to:
+  /// **'继续说…'**
+  String get skydiveDeepSeekFollowUp;
+
+  /// No description provided for @skydiveDeepSeekRunning.
+  ///
+  /// In zh, this message translates to:
+  /// **'正在操作手机…'**
+  String get skydiveDeepSeekRunning;
+
+  /// No description provided for @skydiveDeepSeekVoice.
+  ///
+  /// In zh, this message translates to:
+  /// **'语音通话'**
+  String get skydiveDeepSeekVoice;
+
+  /// No description provided for @skydiveDeepSeekModel.
+  ///
+  /// In zh, this message translates to:
+  /// **'模型：{model}'**
+  String skydiveDeepSeekModel(String model);
+
+  /// No description provided for @skydiveDeepSeekModelHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'模型来自 设置 › 模型'**
+  String get skydiveDeepSeekModelHint;
+
+  /// No description provided for @skydiveDeepSeekNoModel.
+  ///
+  /// In zh, this message translates to:
+  /// **'还没配置模型，请先到 设置 › 模型 填写'**
+  String get skydiveDeepSeekNoModel;
+
+  /// No description provided for @skydiveDeepSeekLocalHost.
+  ///
+  /// In zh, this message translates to:
+  /// **'DeepSeek 模式只在本机主机可用，请先切回本机'**
+  String get skydiveDeepSeekLocalHost;
+
+  /// No description provided for @skydiveDeepSeekSendFailed.
+  ///
+  /// In zh, this message translates to:
+  /// **'没有发出去，请检查模型和连接'**
+  String get skydiveDeepSeekSendFailed;
+
+  /// No description provided for @skydiveDeepSeekSyncFailed.
+  ///
+  /// In zh, this message translates to:
+  /// **'对话还没准备好，请稍后再试'**
+  String get skydiveDeepSeekSyncFailed;
+
+  /// No description provided for @skydiveDeepSeekStopFailed.
+  ///
+  /// In zh, this message translates to:
+  /// **'没能停下来，请重试'**
+  String get skydiveDeepSeekStopFailed;
+
+  /// No description provided for @skydiveDeepSeekCreateFailed.
+  ///
+  /// In zh, this message translates to:
+  /// **'没能新建对话，请检查本机引擎'**
+  String get skydiveDeepSeekCreateFailed;
+
+  /// No description provided for @skydiveDeepSeekNewChat.
+  ///
+  /// In zh, this message translates to:
+  /// **'新对话'**
+  String get skydiveDeepSeekNewChat;
+
+  /// No description provided for @skydiveDeepSeekEmpty.
+  ///
+  /// In zh, this message translates to:
+  /// **'还没有对话，写一个任务开始'**
+  String get skydiveDeepSeekEmpty;
+
   /// No description provided for @slimTitle.
   ///
   /// In zh, this message translates to:

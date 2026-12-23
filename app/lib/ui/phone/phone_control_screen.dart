@@ -1226,14 +1226,24 @@ class _SkydiveEntryCard extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final (creds, enabled, active, voiceEnabled, activeVoice) = ref.watch(
+    final (creds, enabled, active, voiceEnabled, activeVoice, channel) = ref.watch(
       skydiveStateProvider.select(
-        (s) => (s.credentials, s.useAsExperimentalChannel, s.sessionActive, s.voiceEnabled, s.activeVoiceEnabled),
+        (s) => (
+          s.credentials,
+          s.useAsExperimentalChannel,
+          s.sessionActive,
+          s.voiceEnabled,
+          s.activeVoiceEnabled,
+          s.channel,
+        ),
       ),
     );
+    final deepSeek = channel == SkydiveChannel.deepseek;
     final showVoiceIcon = active ? activeVoice : voiceEnabled;
     final subtitle = active
         ? (activeVoice ? '实时语音控屏运行中 · 点击控制' : '实时会话运行中 · 点击查看与控制')
+        : deepSeek
+        ? (enabled ? 'DeepSeek 模式 · 手机任务走已配置的模型' : 'DeepSeek 模式 · 点击进入实验室')
         : enabled && creds != null
         ? '${voiceEnabled ? '实时语音已就绪' : '已启用实验渠道'} · ${creds.email ?? creds.planLabel}'
         : creds != null
@@ -1241,6 +1251,8 @@ class _SkydiveEntryCard extends ConsumerWidget {
         : '未登录 ChatGPT · 点击进入实验室';
     final (chipTone, chipLabel) = active
         ? (StatusTone.ok, '运行中')
+        : deepSeek
+        ? (StatusTone.ok, 'DeepSeek')
         : enabled && creds != null
         ? (StatusTone.ok, voiceEnabled ? '语音已开' : '已启用')
         : creds != null
