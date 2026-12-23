@@ -122,7 +122,7 @@ Future<Map<String, Object>?> runSkydiveExperimentalOperatorTask(
   // DeepSeek mode means the configured model drives the phone; the OpenAI
   // realtime service must not take the task over even when the ChatGPT
   // preference is still on.
-  if (skydive.channel == SkydiveChannel.deepseek) return null;
+  if (skydive.channel == SkydiveBackend.deepseek) return null;
 
   SkydiveCredentials? creds;
   try {

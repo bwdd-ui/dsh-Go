@@ -33,6 +33,7 @@ import '../../shell/page_frame.dart';
 import '../../theme/app_icons.dart';
 import '../../theme/theme.dart';
 import '../../speech/voice_call_page.dart' show openChatCall;
+import '../../chat/model_sheet.dart' show showModelSheet;
 import '../dnd_mode_page.dart';
 import '../phone_widgets.dart';
 
@@ -204,7 +205,7 @@ class _SkydiveLabPageState extends ConsumerState<SkydiveLabPage> {
 
     final sections = <Widget>[
       _ChannelSwitch(channel: channel),
-      if (channel == SkydiveChannel.deepseek)
+      if (channel == SkydiveBackend.deepseek)
         _DeepSeekCard(task: _task, taskFocus: _taskFocus, followUp: _followUp)
       else ...[
         _SessionCard(

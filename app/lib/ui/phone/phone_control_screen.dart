@@ -1238,7 +1238,7 @@ class _SkydiveEntryCard extends ConsumerWidget {
         ),
       ),
     );
-    final deepSeek = channel == SkydiveChannel.deepseek;
+    final deepSeek = channel == SkydiveBackend.deepseek;
     final showVoiceIcon = active ? activeVoice : voiceEnabled;
     final subtitle = active
         ? (activeVoice ? '实时语音控屏运行中 · 点击控制' : '实时会话运行中 · 点击查看与控制')

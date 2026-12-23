@@ -91,7 +91,7 @@ class SkydiveState {
     this.authBusy = false,
     this.callbackListening = false,
     this.authNotice,
-    this.channel = SkydiveChannel.chatgpt,
+    this.channel = SkydiveBackend.chatgpt,
     this.useAsExperimentalChannel = false,
     this.captureMode = SkydiveCaptureMode.backgroundVirtual,
     this.speed = SkydiveSpeed.standard,
@@ -134,7 +134,7 @@ class SkydiveState {
   final String? authNotice;
 
   /// OpenAI's realtime service or this app's configured model (DeepSeek API etc.).
-  final SkydiveChannel channel;
+  final SkydiveBackend channel;
 
   final bool useAsExperimentalChannel;
   final SkydiveCaptureMode captureMode;
@@ -180,7 +180,7 @@ class SkydiveState {
     bool? authBusy,
     bool? callbackListening,
     Object? authNotice = _sentinel,
-    SkydiveChannel? channel,
+    SkydiveBackend? channel,
     bool? useAsExperimentalChannel,
     SkydiveCaptureMode? captureMode,
     SkydiveSpeed? speed,
@@ -307,7 +307,7 @@ class SkydiveController extends Notifier<SkydiveState> {
 
   Future<void> _loadInitial() async {
     var useExperimental = false;
-    var channel = SkydiveChannel.chatgpt;
+    var channel = SkydiveBackend.chatgpt;
     var captureMode = SkydiveCaptureMode.backgroundVirtual;
     var speed = SkydiveSpeed.standard;
     var reasoning = SkydiveReasoning.low;
@@ -323,7 +323,7 @@ class SkydiveController extends Notifier<SkydiveState> {
     try {
       final prefs = await SharedPreferences.getInstance();
       useExperimental = prefs.getBool(_prefUseExperimental) ?? false;
-      channel = SkydiveChannel.parse(prefs.getString(_prefChannel));
+      channel = SkydiveBackend.parse(prefs.getString(_prefChannel));
       captureMode = SkydiveCaptureMode.parse(prefs.getString(_prefCaptureMode));
       speed = SkydiveSpeed.parse(prefs.getString(_prefSpeed));
       reasoning = SkydiveReasoning.parse(prefs.getString(_prefReasoning));
@@ -661,7 +661,7 @@ class SkydiveController extends Notifier<SkydiveState> {
   // ── Persisted Settings ─────────────────────────────────────────────────────
 
   /// Switching while a session runs would leave the live task on the old backend.
-  Future<void> setChannel(SkydiveChannel channel) async {
+  Future<void> setChannel(SkydiveBackend channel) async {
     if (state.sessionActive) return;
     state = state.copyWith(channel: channel);
     await _savePref((prefs) => prefs.setString(_prefChannel, channel.wire));

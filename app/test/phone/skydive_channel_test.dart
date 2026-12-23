@@ -83,7 +83,7 @@ void main() {
     const methods = MethodChannel('test/skydive');
     const events = EventChannel('test/skydive/events');
     final recorded = <MethodCall>[];
-    late SkydiveChannel channel;
+    late SkydiveBackend channel;
 
     setUp(() {
       recorded.clear();
@@ -662,7 +662,7 @@ void main() {
       final ctrl = container.read(skydiveStateProvider.notifier);
       await ctrl.ensureLoaded();
       await ctrl.setUseAsExperimentalChannel(true);
-      await ctrl.setChannel(SkydiveChannel.deepseek);
+      await ctrl.setChannel(SkydiveBackend.deepseek);
 
       final runnerProvider = Provider<Future<Map<String, Object>?> Function(PhoneOperatorCancellation)>(
         (ref) => (cancel) => runSkydiveExperimentalOperatorTask(
@@ -803,7 +803,7 @@ void main() {
       expect(container.read(skydiveStateProvider).pointerEnabled, isTrue);
 
       await ctrl.setUseAsExperimentalChannel(true);
-      await ctrl.setChannel(SkydiveChannel.deepseek);
+      await ctrl.setChannel(SkydiveBackend.deepseek);
       await ctrl.setCaptureMode(SkydiveCaptureMode.mainPrivileged);
       await ctrl.setSpeed(SkydiveSpeed.ultrafast);
       await ctrl.setReasoning(SkydiveReasoning.high);
@@ -823,7 +823,7 @@ void main() {
       addTearDown(container2.dispose);
       final loaded = await container2.read(skydiveStateProvider.notifier).ensureLoaded();
       expect(loaded.useAsExperimentalChannel, isTrue);
-      expect(loaded.channel, SkydiveChannel.deepseek);
+      expect(loaded.channel, SkydiveBackend.deepseek);
       expect(loaded.captureMode, SkydiveCaptureMode.mainPrivileged);
       expect(loaded.speed, SkydiveSpeed.ultrafast);
       expect(loaded.reasoning, SkydiveReasoning.high);

@@ -5,7 +5,7 @@ part of 'skydive_lab_page.dart';
 class _ChannelSwitch extends ConsumerWidget {
   const _ChannelSwitch({required this.channel});
 
-  final SkydiveChannel channel;
+  final SkydiveBackend channel;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -20,11 +20,11 @@ class _ChannelSwitch extends ConsumerWidget {
       children: [
         Padding(
           padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
-          child: SegmentedPill<SkydiveChannel>(
+          child: SegmentedPill<SkydiveBackend>(
             key: const ValueKey('skydive-channel-switch'),
             segments: [
-              PillSegment(SkydiveChannel.chatgpt, l10n.skydiveChannelChatGpt),
-              PillSegment(SkydiveChannel.deepseek, l10n.skydiveChannelDeepSeek),
+              PillSegment(SkydiveBackend.chatgpt, l10n.skydiveChannelChatGpt),
+              PillSegment(SkydiveBackend.deepseek, l10n.skydiveChannelDeepSeek),
             ],
             selected: channel,
             onChanged: enabled
@@ -203,6 +203,17 @@ class _DeepSeekCardState extends ConsumerState<_DeepSeekCard> {
     session: () => ref.read(skydiveDeepSeekProvider.notifier).ensureSession(),
   );
 
+  Future<void> _pickModel() async {
+    final id = await ref.read(skydiveDeepSeekProvider.notifier).ensureSession();
+    if (!mounted || id == null) return;
+    final chat = ref.read(chatProvider(id));
+    await showModelSheet(
+      context,
+      current: chat.model,
+      onSelected: (selection) => unawaited(ref.read(chatProvider(id).notifier).setModel(selection)),
+    );
+  }
+
   String? _errorText(BuildContext context, SkydiveDeepSeekState ds, ChatState? chat) {
     final l10n = context.l10n;
     final code = ds.lastError;
@@ -360,13 +371,24 @@ class _DeepSeekCardState extends ConsumerState<_DeepSeekCard> {
               Row(
                 children: [
                   Expanded(
-                    child: Text(
-                      model == null
-                          ? l10n.skydiveDeepSeekModelHint
-                          : l10n.skydiveDeepSeekModel(model),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: theme.textTheme.bodySmall?.copyWith(color: colors.textTertiary),
+                    child: Align(
+                      alignment: AlignmentDirectional.centerStart,
+                      child: TextButton(
+                        key: const ValueKey('skydive-deepseek-model'),
+                        onPressed: () => unawaited(_pickModel()),
+                        style: TextButton.styleFrom(
+                          visualDensity: VisualDensity.compact,
+                          padding: const EdgeInsets.symmetric(horizontal: 4),
+                          textStyle: theme.textTheme.bodySmall,
+                        ),
+                        child: Text(
+                          model == null
+                              ? l10n.skydiveDeepSeekModelHint
+                              : l10n.skydiveDeepSeekModel(model),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
                     ),
                   ),
                   TextButton.icon(

@@ -73,15 +73,15 @@ enum SkydiveReasoning {
 /// sign-in. [deepseek] runs the same page on the model this app already has
 /// configured (a DeepSeek API key or any custom provider) through the phone
 /// control tools, so no ChatGPT account is needed.
-enum SkydiveChannel {
+enum SkydiveBackend {
   chatgpt('chatgpt'),
   deepseek('deepseek');
 
-  const SkydiveChannel(this.wire);
+  const SkydiveBackend(this.wire);
 
   final String wire;
 
-  static SkydiveChannel parse(Object? raw) => switch (raw) {
+  static SkydiveBackend parse(Object? raw) => switch (raw) {
     'deepseek' => deepseek,
     _ => chatgpt,
   };
